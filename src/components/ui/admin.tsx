@@ -48,8 +48,20 @@ export function Section({
 export function Tabs<T extends string>({
   label, tabs, value, onChange,
 }: { label: string; tabs: readonly { id: T; label: string; count?: number }[]; value: T; onChange: (id: T) => void }) {
+  const list = useRef<HTMLDivElement>(null);
+  // En el teléfono las pestañas van en una fila que se desliza: la elegida se deja a la vista, con parte de la anterior.
+  useEffect(() => {
+    const row = list.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !tab) return;
+    const box = row.getBoundingClientRect();
+    const at = tab.getBoundingClientRect();
+    const peek = 48;
+    if (at.left < box.left + peek) row.scrollLeft += at.left - box.left - peek;
+    else if (at.right > box.right - peek) row.scrollLeft += Math.min(at.right - box.right + peek, at.left - box.left - peek);
+  }, [value]);
   return (
-    <div role="tablist" aria-label={label} className="adm-tabs">
+    <div ref={list} role="tablist" aria-label={label} className="adm-tabs">
       {tabs.map((t, i) => (
         <button
           key={t.id}
@@ -62,6 +74,8 @@ export function Tabs<T extends string>({
           onKeyDown={(e) => {
             const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
             if (!step) return;
+            // Sin esto, el navegador también desliza la fila y puede tapar la pestaña elegida.
+            e.preventDefault();
             const next = (i + step + tabs.length) % tabs.length;
             onChange(tabs[next].id);
             (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();

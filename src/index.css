@@ -230,6 +230,21 @@ html.dark[data-accent="stone"] .pub.adm { --pub-blue: #ced3da; --pub-blue-fill: 
 .adm-tab { min-height: 3rem; padding: 0; border: 0; background: none; color: var(--pub-ink-2); font-size: var(--pub-t-body); font-weight: 600; }
 .adm-tab:hover { color: var(--pub-ink); box-shadow: inset 0 -2px 0 var(--pub-control); }
 .adm-tab[aria-selected="true"] { color: var(--pub-ink); font-weight: 750; box-shadow: inset 0 -4px 0 var(--pub-yellow); }
+/* Teléfono y tableta: una sola fila que se desliza. La sombra del borde avisa que hay más.
+   La altura mínima evita que una ventana con poco espacio la aplaste. */
+@media (max-width: 1023px) {
+  .adm-tabs {
+    flex-wrap: nowrap; min-height: calc(3rem + 1px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    background:
+      linear-gradient(to right, var(--pub-ground) 40%, transparent) left / 3rem 100% no-repeat local,
+      linear-gradient(to left, var(--pub-ground) 40%, transparent) right / 3rem 100% no-repeat local,
+      linear-gradient(to right, var(--pub-line), transparent) left / 0.625rem calc(100% - 4px) no-repeat scroll,
+      linear-gradient(to left, var(--pub-line), transparent) right / 0.625rem calc(100% - 4px) no-repeat scroll;
+  }
+  .adm-tabs::-webkit-scrollbar { display: none; }
+  .adm-tab { flex: none; white-space: nowrap; }
+  .adm-tab:focus-visible { outline-offset: -3px; }
+}
 .adm-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--pub-s3); }
 .adm-bar > .pub-field { flex: 1 1 8.5rem; max-width: 24rem; }
 .adm-bar > .pub-field:has(> input) { flex-basis: 14rem; }
