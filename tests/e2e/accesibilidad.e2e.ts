@@ -115,6 +115,15 @@ test('ACC-03 · Ventanas y pestañas con teclado', async ({ page, abrir }) => {
   await expect(pestanas.nth(1)).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('ArrowLeft');
   await expect(pestanas.first()).toHaveAttribute('aria-selected', 'true');
+
+  if (test.info().project.name === 'celular') {
+    // Hacia atrás desde la primera se llega a la última, que empieza fuera de la vista.
+    await page.keyboard.press('ArrowLeft');
+    await expect(pestanas.last()).toBeFocused();
+    await expect(pestanas.last()).toBeInViewport({ ratio: 0.99 });
+    const altos = await pestanas.evaluateAll((tabs) => tabs.map((tab) => Math.round(tab.getBoundingClientRect().top)));
+    expect(new Set(altos).size, 'todas en una fila').toBe(1);
+  }
 });
 
 test('ACC-04 · Botones cómodos en el celular', async ({ page, abrir }) => {

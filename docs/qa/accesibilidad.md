@@ -18,7 +18,7 @@ Todas las pruebas corren en celular (360 px) y computadora (1536×864), y al ter
 
 - **Rol:** visitante
 - **Pasos:** abrir la ventana de entrada, recorrerla con Tab y cerrarla con Escape. Cambiar de pestaña con las flechas.
-- **Resultado esperado:** el foco no sale de la ventana y, al cerrar, vuelve al botón que la abrió. Las flechas cambian de pestaña.
+- **Resultado esperado:** el foco no sale de la ventana y, al cerrar, vuelve al botón que la abrió. Las flechas cambian de pestaña. En el celular las pestañas van en una sola fila y la elegida queda a la vista.
 
 ## ACC-04 · Botones cómodos en el celular
 
